@@ -1,0 +1,9 @@
+#!name=G1 ACQ Plus (Surge 适配版)
+#!desc=适配 Surge：修复 max-size=0 导致脚本被跳过的问题，支持 Pro 5TB / Ultra 20TB / 30TB 隐藏 SKU 改写与本地控制台 (https://one.google.com/g1-sku-report)
+[Rule]
+AND,((DOMAIN,one.google.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+[Script]
+g1-acq = type=http-response,pattern=^https:\/\/one\.google\.com\/,requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/Dgkncn/g1-acq-plus/main/g1-acq.js
+g1-sku-report = type=http-request,pattern=^https:\/\/one\.google\.com\/g1-sku-report\/?(?:\?.*)?$,script-path=https://raw.githubusercontent.com/Dgkncn/g1-acq-plus/main/g1-sku-report.js
+[MITM]
+hostname = %APPEND% one.google.com
